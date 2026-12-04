@@ -1,40 +1,79 @@
-# MicMute
+# 🤫 stf APP
 
-A tiny macOS menu bar app that turns the mic/dictation key (F5) into a context-aware mute toggle.
+> *Stop Talking, Friend* — an app. Get it? **stf APP.** Say it out loud. Now say it
+> out loud *again*, because you were definitely still unmuted.
 
-It checks the frontmost app (and browser tab title) and sends the right shortcut:
+You know the moment. You're on a call. You're monologuing about your lunch. Somebody in the
+participant list has a tiny microphone icon with a red slash through it, and it's *not them*.
+It's you. It's always been you.
 
-| Frontmost | Shortcut sent |
+Your Mac has a perfectly good microphone key on **F5**. It does... dictation. Nobody has ever
+once wanted dictation. This app takes that key and gives it a purpose in life:
+**shut yourself up, instantly, in whatever call you're in.**
+
+## How it works
+
+You press the mic key. stf APP looks at what's in front of you, figures out which video-call
+app is currently ruining your afternoon, and sends it the correct mute shortcut — because
+Zoom, Teams, and Meet could not agree on a shortcut if their lives depended on it.
+
+| You're in… | stf APP presses… |
 |---|---|
-| Zoom | Cmd+Shift+A |
-| Microsoft Teams | Cmd+Shift+M |
-| Browser tab titled "Meet…" | Cmd+D |
-| Browser tab with "Microsoft Teams" | Cmd+Shift+M |
-| Browser tab with "Zoom" | Option+A |
-| Anything else | Mutes a background Zoom meeting if one exists, otherwise toggles system mic input |
+| Zoom | `Cmd+Shift+A` |
+| Microsoft Teams | `Cmd+Shift+M` |
+| Google Meet (in a browser tab) | `Cmd+D` |
+| Teams in a browser | `Cmd+Shift+M` |
+| Zoom in a browser | `Option+A` |
+| A Zoom call hiding in the background | Finds it and mutes it anyway |
+| Nothing, apparently | Mutes your whole Mac's mic. Nuclear option. Very quiet. |
 
-The keypress is swallowed, so Siri/dictation never fires.
+It also eats the keypress, so Siri doesn't wake up and ask what you want. You want nothing, Siri.
+You want silence.
 
-## Build & run
+## Install
 
-    ./build.sh
-    open MicMute.app
+```sh
+./install.sh
+```
 
-Grant **Accessibility** and **Input Monitoring** in System Settings → Privacy & Security.
-Then use the menu bar icon → **Learn mic key…** and press your key (default codes: 176, 96).
+Builds the app, drops it in `~/Applications`, and registers a LaunchAgent so it starts at login.
+A little 🎙 shows up in your menu bar. That's it. That's the whole UI. It's a mute button; it
+doesn't need a settings panel.
 
-## Start at login
+Then:
 
-    ./install.sh      # builds, copies to ~/Applications, registers a LaunchAgent
-    ./uninstall.sh    # removes both
+1. Grant **Accessibility** and **Input Monitoring** in System Settings → Privacy & Security.
+   (macOS needs to be convinced you're not up to something. You are only up to muting.)
+2. Click 🎙 → **Learn mic key…** and press your key, so it knows which one is the mic key.
+3. Go forth and be quiet.
 
-Permissions are tied to the app's path and signature, so re-grant Accessibility/Input Monitoring
-after the first install and after rebuilding (ad-hoc signing changes on each build).
+To run it without installing: `./build.sh && open MicMute.app`.
+To make it go away: `./uninstall.sh`. We won't take it personally. We'll just be quiet about it.
 
-Decisions are logged to `~/Library/Logs/MicMute.log`.
+## Things that may go wrong (a candid list)
 
-## Known limits
+- **Rebuilt it and it stopped working?** The signature changed, so macOS forgot you trusted it.
+  Remove it from the Accessibility and Input Monitoring lists and add it back. Classic macOS.
+- **Backgrounded Teams** can't be detected. Teams doesn't tell anyone whether you're in a call.
+  Rude. In that case you get the nuclear option (system mic mute).
+- **Browser detection is by tab title.** If you have a non-call tab called "Zoom", we'll cheerfully
+  try to mute it. We have no shame.
+- **No mute light.** The key can't know whether you're muted. When in doubt, look at the actual
+  mic icon in the app. Trust, but verify. Mostly verify.
+- **Not synced.** If you mute by clicking in the app, then press F5, you're unmuted again.
+  Congratulations, you've invented a toggle.
 
-- Backgrounded Teams isn't detected (window titles don't reveal call state).
-- Browser matching is by tab title, so a non-call tab titled "Microsoft Teams" or "Zoom" will trigger it.
-- The apps' mute state isn't synced with the key.
+## Debugging
+
+Every decision is logged to `~/Library/Logs/MicMute.log` (menu → *Open log*). Handy for
+answering "why did it do *that*" in the voice of someone who just muted the wrong thing.
+
+## Contributing
+
+PRs welcome. Make the key smarter, add another app, or teach it to detect Slack huddles.
+Please keep the jokes at roughly this level. Lower is fine. Higher is probably a mistake.
+
+---
+
+*Built because Apple gave us a volume key, a brightness key, and a mic key that does dictation —
+and not one single key that tells the room you're done talking.*

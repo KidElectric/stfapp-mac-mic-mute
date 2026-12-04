@@ -1,15 +1,10 @@
 # 🤫 stf APP
 
-> *Stop Talking, Friend* — an app. Get it? **stf APP.** Say it out loud. Now say it
-> out loud *again*, because you were definitely still unmuted.
-
-You know the moment. You're on a call. You're monologuing about your lunch. Somebody in the
-participant list has a tiny microphone icon with a red slash through it, and it's *not them*.
-It's you. It's always been you.
+> *Stop Talking, Friend* — an app for turning that microphone F5 button on your Mac into a mute button.
 
 Your Mac has a perfectly good microphone key on **F5**. It does... dictation. Nobody has ever
-once wanted dictation. This app takes that key and gives it a purpose in life:
-**shut yourself up, instantly, in whatever call you're in.**
+once hit that button wanting dictation. This app takes that key and gives it a purpose in life:
+**shut yourself up, instantly, in whatever call you're in, be it Zoom, Teams, or Google Meet.**
 
 ## How it works
 

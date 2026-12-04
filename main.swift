@@ -85,6 +85,12 @@ func zoomMeetingApp() -> NSRunningApplication? {
     }
 }
 
+// Meet tab titles look like "Meet - abc-defg-hij" (or "Meet – …"). Don't match "Meeting notes" etc.,
+// since Cmd+D bookmarks the page in most browsers.
+func isMeetTitle(_ t: String) -> Bool {
+    t == "Meet" || t.hasPrefix("Meet - ") || t.hasPrefix("Meet \u{2013} ") || t.hasPrefix("Meet \u{2014} ")
+}
+
 // MARK: - The decision
 
 func handleMuteKey() {
@@ -96,7 +102,7 @@ func handleMuteKey() {
     if browserIDs.contains(id) {
         let title = focusedWindowTitle(of: front)
         log("browser title: \(title)")
-        if title.hasPrefix("Meet")                   { send(meetMute); return }
+        if isMeetTitle(title)                        { send(meetMute); return }
         if title.contains("Microsoft Teams")         { send(teamsMute); return }
         if title.contains("Zoom")                    { send(zoomWeb); return }
     }

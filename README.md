@@ -23,6 +23,14 @@ The keypress is swallowed, so Siri/dictation never fires.
 Grant **Accessibility** and **Input Monitoring** in System Settings → Privacy & Security.
 Then use the menu bar icon → **Learn mic key…** and press your key (default codes: 176, 96).
 
+## Start at login
+
+    ./install.sh      # builds, copies to ~/Applications, registers a LaunchAgent
+    ./uninstall.sh    # removes both
+
+Permissions are tied to the app's path and signature, so re-grant Accessibility/Input Monitoring
+after the first install and after rebuilding (ad-hoc signing changes on each build).
+
 Decisions are logged to `~/Library/Logs/MicMute.log`.
 
 ## Known limits
